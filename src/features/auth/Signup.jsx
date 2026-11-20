@@ -10,7 +10,12 @@ import { registerUser } from "./authService";
 const APP_NAME = "اسم التطبيق"; // غيّره لاسم التطبيق النهائي
 
 export default function Signup() {
-  const [form, setForm] = useState({ username: "", email: "", password: "" });
+  const [form, setForm] = useState({
+    parentName: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+  });
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [serverError, setServerError] = useState("");
@@ -20,13 +25,15 @@ export default function Signup() {
     setForm({ ...form, [e.target.id]: e.target.value });
 
   const validate = () => {
-    const newErrors = {};
-    if (!form.username.trim()) newErrors.username = "الاسم مطلوب";
+    const e = {};
+    if (!form.parentName.trim()) e.parentName = "اسم ولي الأمر مطلوب";
     if (!/\S+@\S+\.\S+/.test(form.email))
-      newErrors.email = "اكتب بريدًا إلكترونيًا صحيحًا";
+      e.email = "اكتب بريدًا إلكترونيًا صحيحًا";
     if (form.password.length < 8)
-      newErrors.password = "كلمة المرور لازم تكون 8 أحرف على الأقل";
-    return newErrors;
+      e.password = "كلمة المرور لازم تكون 8 أحرف على الأقل";
+    if (form.confirmPassword !== form.password)
+      e.confirmPassword = "كلمتا المرور غير متطابقتين";
+    return e;
   };
 
   const handleSubmit = async (e) => {
@@ -41,6 +48,7 @@ export default function Signup() {
       await registerUser(form);
       navigate("/login");
     } catch (err) {
+      setErrors((prev) => ({ ...prev, ...err.fieldErrors }));
       setServerError(err.message);
     } finally {
       setLoading(false);
@@ -62,15 +70,14 @@ export default function Signup() {
 
       <form onSubmit={handleSubmit} noValidate>
         <Input
-          id="username"
-          label="الاسم"
-          type="text"
-          placeholder="الاسم"
+          id="parentName"
+          label="اسم ولي الأمر"
+          placeholder="اسم ولي الأمر"
           icon={User}
-          value={form.username}
+          value={form.parentName}
           onChange={handleChange}
-          error={errors.username}
-          autoComplete="username"
+          error={errors.parentName}
+          autoComplete="name"
         />
         <Input
           id="email"
@@ -92,6 +99,17 @@ export default function Signup() {
           value={form.password}
           onChange={handleChange}
           error={errors.password}
+          autoComplete="new-password"
+        />
+        <Input
+          id="confirmPassword"
+          label="تأكيد كلمة المرور"
+          type="password"
+          placeholder="تأكيد كلمة المرور"
+          icon={Lock}
+          value={form.confirmPassword}
+          onChange={handleChange}
+          error={errors.confirmPassword}
           autoComplete="new-password"
         />
 

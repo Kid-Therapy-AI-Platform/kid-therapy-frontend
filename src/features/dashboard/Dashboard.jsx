@@ -4,9 +4,8 @@ export default function Dashboard() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-50">
       <h1 className="text-2xl font-bold text-indigo-600">
-        Welcome {user?.username}
+        Welcome {user?.parentName || user?.username || "User"}!
       </h1>
     </div>
   );
 }
-

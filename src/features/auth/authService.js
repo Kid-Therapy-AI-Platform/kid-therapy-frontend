@@ -1,15 +1,14 @@
 import { request } from "@/services/api";
 
-export function registerUser({ username, email, password }) {
+export function registerUser(payload) {
   return request("/api/auth/register", {
     method: "POST",
-    body: JSON.stringify({ username, email, password }),
+    body: JSON.stringify(payload),
   });
 }
-
-export function loginUser({ email, password }) {
+export function loginUser(payload) {
   return request("/api/auth/login", {
     method: "POST",
-    body: JSON.stringify({ email, password }),
+    body: JSON.stringify(payload),
   });
 }
