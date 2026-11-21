@@ -7,7 +7,7 @@ import Button from "@/components/Button";
 import dayBackground from "@/assets/backgrounds/day.png";
 import { registerUser } from "./authService";
 
-const APP_NAME = "اسم التطبيق"; // غيّره لاسم التطبيق النهائي
+const APP_NAME = "Tiny Steps";
 
 export default function Signup() {
   const [form, setForm] = useState({

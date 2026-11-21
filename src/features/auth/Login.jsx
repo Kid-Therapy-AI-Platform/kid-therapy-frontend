@@ -84,8 +84,13 @@ export default function Login() {
           autoComplete="current-password"
         />
 
-        <p className="mb-4 text-sm font-semibold text-brand-900">
-          نسيت كلمة المرور؟
+        <p className="mb-4 text-sm">
+          <Link
+            to="/forget-password"
+            className="font-semibold text-brand-900 hover:underline"
+          >
+            نسيت كلمة المرور؟
+          </Link>
         </p>
 
         {serverError && (
