@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Mail, Lock } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
 import Input from "@/components/Input";
@@ -7,7 +7,7 @@ import Button from "@/components/Button";
 import dayBackground from "@/assets/backgrounds/day.png";
 import { loginUser } from "./authService";
 
-const APP_NAME = "اسم التطبيق"; // غيّره لاسم التطبيق النهائي
+const APP_NAME = "Tiny Steps";
 
 export default function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
@@ -15,6 +15,8 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const [serverError, setServerError] = useState("");
   const navigate = useNavigate();
+  const location = useLocation();
+  const passwordReset = location.state?.passwordReset;
 
   const handleChange = (e) =>
     setForm({ ...form, [e.target.id]: e.target.value });
@@ -59,6 +61,11 @@ export default function Login() {
       <p className="mb-6 mt-1 text-center text-sm text-slate-700">
         مستعدين نكمل رحلة الشجاعة؟
       </p>
+      {passwordReset && (
+        <p className="mb-4 rounded-2xl bg-green-50 p-3 text-center text-sm text-green-800">
+          تم تغيير كلمة المرور. سجّل الدخول بالكلمة الجديدة.
+        </p>
+      )}
 
       <form onSubmit={handleSubmit} noValidate>
         <Input

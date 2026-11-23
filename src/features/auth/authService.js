@@ -6,14 +6,30 @@ export function registerUser(payload) {
     body: JSON.stringify(payload),
   });
 }
+
 export function loginUser(payload) {
   return request("/api/auth/login", {
     method: "POST",
     body: JSON.stringify(payload),
   });
 }
+
 export function forgetPassword(payload) {
   return request("/api/auth/forget-password", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function verifyCode(payload) {
+  return request("/api/auth/verify-code", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function resetPassword(payload) {
+  return request("/api/auth/reset-password", {
     method: "POST",
     body: JSON.stringify(payload),
   });
