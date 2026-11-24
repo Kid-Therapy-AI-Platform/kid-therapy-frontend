@@ -39,8 +39,8 @@ export default function Login() {
     setLoading(true);
     try {
       const data = await loginUser(form);
-      localStorage.setItem("token", data.token);
-      localStorage.setItem("user", JSON.stringify(data.user));
+      // localStorage.setItem("token", data.token);
+      // localStorage.setItem("user", JSON.stringify(data.user));
       navigate("/dashboard");
     } catch (err) {
       setServerError(err.message);
@@ -93,7 +93,7 @@ export default function Login() {
 
         <p className="mb-4 text-sm">
           <Link
-            to="/forget-password"
+            to="/forgot-password"
             className="font-semibold text-brand-900 hover:underline"
           >
             نسيت كلمة المرور؟

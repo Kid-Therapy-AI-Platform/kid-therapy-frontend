@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
 import Button from "@/components/Button";
 import envelopeBackground from "@/assets/backgrounds/envelope.png";
-import { forgetPassword, verifyCode } from "./authService";
+import { forgotPassword, verifyCode } from "./authService";
 export default function VerifyCode() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -48,7 +48,7 @@ export default function VerifyCode() {
     setError("");
     setInfo("");
     try {
-      await forgetPassword({ email });
+      await forgotPassword({ email });
       setCode("");
       setInfo("أرسلنا لك كودًا جديدًا");
     } catch (err) {

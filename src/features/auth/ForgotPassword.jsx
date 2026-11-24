@@ -5,7 +5,7 @@ import AuthLayout from "@/components/AuthLayout";
 import Input from "@/components/Input";
 import Button from "@/components/Button";
 import envelopeBackground from "@/assets/backgrounds/envelope.png";
-import { forgetPassword } from "./authService";
+import { forgotPassword } from "./authService";
 
 export default function ForgetPassword() {
   const [email, setEmail] = useState("");
@@ -26,7 +26,7 @@ export default function ForgetPassword() {
 
     setLoading(true);
     try {
-      await forgetPassword({ email });
+      await forgotPassword({ email });
       navigate("/verify-code", { state: { email } });
     } catch (err) {
       setServerError(err.message);

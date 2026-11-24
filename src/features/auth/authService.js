@@ -14,7 +14,7 @@ export function loginUser(payload) {
   });
 }
 
-export function forgetPassword(payload) {
+export function forgotPassword(payload) {
   return request("/api/auth/forget-password", {
     method: "POST",
     body: JSON.stringify(payload),
