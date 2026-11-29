@@ -1,15 +1,21 @@
 import { useState } from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Mail, Lock } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
 import Input from "@/components/Input";
 import Button from "@/components/Button";
 import dayBackground from "@/assets/backgrounds/day.png";
-import { loginUser } from "./authService";
+import { loginParent, loginDoctor } from "./authService";
 
-const APP_NAME = "Tiny Steps";
+const APP_NAME = "اسم التطبيق"; // غيّره لاسم التطبيق النهائي
+
+const ROLES = [
+  { value: "parent", label: "ولي أمر" },
+  { value: "doctor", label: "دكتور" },
+];
 
 export default function Login() {
+  const [role, setRole] = useState("parent");
   const [form, setForm] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
@@ -38,11 +44,13 @@ export default function Login() {
 
     setLoading(true);
     try {
-      const data = await loginUser(form);
-      // localStorage.setItem("token", data.token);
-      // localStorage.setItem("user", JSON.stringify(data.user));
-      navigate("/dashboard");
+      const login = role === "doctor" ? loginDoctor : loginParent;
+      const { token } = await login(form);
+      localStorage.setItem("token", token);
+      localStorage.setItem("role", role); // للواجهة فقط، الأمان في الباك
+      navigate("/dashboard"); // لاحقًا: الدكتور له داشبورد مختلفة
     } catch (err) {
+      setErrors((prev) => ({ ...prev, ...err.fieldErrors }));
       setServerError(err.message);
     } finally {
       setLoading(false);
@@ -61,6 +69,29 @@ export default function Login() {
       <p className="mb-6 mt-1 text-center text-sm text-slate-700">
         مستعدين نكمل رحلة الشجاعة؟
       </p>
+
+      <div
+        role="group"
+        aria-label="نوع الحساب"
+        className="mb-6 grid grid-cols-2 gap-1 rounded-full bg-brand-100/80 p-1"
+      >
+        {ROLES.map((r) => (
+          <button
+            key={r.value}
+            type="button"
+            aria-pressed={role === r.value}
+            onClick={() => setRole(r.value)}
+            className={`rounded-full py-2 text-sm font-bold transition ${
+              role === r.value
+                ? "bg-white text-brand-900 shadow"
+                : "text-slate-600 hover:text-brand-900"
+            }`}
+          >
+            {r.label}
+          </button>
+        ))}
+      </div>
+
       {passwordReset && (
         <p className="mb-4 rounded-2xl bg-green-50 p-3 text-center text-sm text-green-800">
           تم تغيير كلمة المرور. سجّل الدخول بالكلمة الجديدة.
@@ -91,14 +122,16 @@ export default function Login() {
           autoComplete="current-password"
         />
 
-        <p className="mb-4 text-sm">
-          <Link
-            to="/forgot-password"
-            className="font-semibold text-brand-900 hover:underline"
-          >
-            نسيت كلمة المرور؟
-          </Link>
-        </p>
+        {role === "parent" && (
+          <p className="mb-4 text-sm">
+            <Link
+              to="/forgot-password"
+              className="font-semibold text-brand-900 hover:underline"
+            >
+              نسيت كلمة المرور؟
+            </Link>
+          </p>
+        )}
 
         {serverError && (
           <p className="mb-4 rounded-2xl bg-red-50 p-3 text-center text-sm text-red-700">
@@ -112,10 +145,19 @@ export default function Login() {
       </form>
 
       <p className="mt-6 text-center text-sm text-slate-700">
-        معندكيش حساب؟{" "}
-        <Link to="/signup" className="font-bold text-brand-900 hover:underline">
-          إنشاء حساب جديد
-        </Link>
+        {role === "doctor" ? (
+          <>
+            دكتور جديد؟{" "}
+            <Link
+              to="/signup"
+              className="font-bold text-brand-900 hover:underline"
+            >
+              إنشاء حساب
+            </Link>
+          </>
+        ) : (
+          "ولي الأمر؟ أنشئ حسابك من تطبيق الموبايل."
+        )}
       </p>
     </AuthLayout>
   );

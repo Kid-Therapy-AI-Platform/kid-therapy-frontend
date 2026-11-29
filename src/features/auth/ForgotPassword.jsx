@@ -7,7 +7,7 @@ import Button from "@/components/Button";
 import envelopeBackground from "@/assets/backgrounds/envelope.png";
 import { forgotPassword } from "./authService";
 
-export default function ForgetPassword() {
+export default function ForgotPassword() {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [serverError, setServerError] = useState("");

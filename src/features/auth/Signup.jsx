@@ -5,13 +5,13 @@ import AuthLayout from "@/components/AuthLayout";
 import Input from "@/components/Input";
 import Button from "@/components/Button";
 import dayBackground from "@/assets/backgrounds/day.png";
-import { registerUser } from "./authService";
+import { signupDoctor } from "./authService";
 
 const APP_NAME = "Tiny Steps";
 
 export default function Signup() {
   const [form, setForm] = useState({
-    parentName: "",
+    fullName: "",
     email: "",
     password: "",
     confirmPassword: "",
@@ -26,7 +26,7 @@ export default function Signup() {
 
   const validate = () => {
     const e = {};
-    if (!form.parentName.trim()) e.parentName = "اسم ولي الأمر مطلوب";
+    if (!form.fullName.trim()) e.fullName = "الاسم الكامل مطلوب";
     if (!/\S+@\S+\.\S+/.test(form.email))
       e.email = "اكتب بريدًا إلكترونيًا صحيحًا";
     if (form.password.length < 8)
@@ -45,7 +45,7 @@ export default function Signup() {
 
     setLoading(true);
     try {
-      await registerUser(form);
+      await signupDoctor(form);
       navigate("/login");
     } catch (err) {
       setErrors((prev) => ({ ...prev, ...err.fieldErrors }));
@@ -70,13 +70,13 @@ export default function Signup() {
 
       <form onSubmit={handleSubmit} noValidate>
         <Input
-          id="parentName"
-          label="اسم ولي الأمر"
-          placeholder="اسم ولي الأمر"
+          id="fullName"
+          label="الاسم الكامل"
+          placeholder="الاسم الكامل"
           icon={User}
-          value={form.parentName}
+          value={form.fullName}
           onChange={handleChange}
-          error={errors.parentName}
+          error={errors.fullName}
           autoComplete="name"
         />
         <Input

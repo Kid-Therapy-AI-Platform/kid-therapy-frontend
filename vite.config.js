@@ -8,4 +8,11 @@ export default defineConfig({
   resolve: {
     alias: { "@": path.resolve(__dirname, "./src") },
   },
+  server: {
+    host: true,
+    allowedHosts: true, // عشان دومين النفق (للتجريب فقط)
+    proxy: {
+      "/api": { target: "http://localhost:4200", changeOrigin: true },
+    },
+  },
 });

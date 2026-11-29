@@ -1,36 +1,15 @@
 import { request } from "@/services/api";
 
-export function registerUser(payload) {
-  return request("/api/auth/register", {
-    method: "POST",
-    body: JSON.stringify(payload),
-  });
-}
+const post = (path, payload) =>
+  request(path, { method: "POST", body: JSON.stringify(payload) });
 
-export function loginUser(payload) {
-  return request("/api/auth/login", {
-    method: "POST",
-    body: JSON.stringify(payload),
-  });
-}
+export const loginParent = (payload) => post("/api/auth/login", payload);
 
-export function forgotPassword(payload) {
-  return request("/api/auth/forget-password", {
-    method: "POST",
-    body: JSON.stringify(payload),
-  });
-}
+export const loginDoctor = (payload) => post("/api/admin/login", payload);
+export const signupDoctor = (payload) => post("/api/admin/signup", payload);
 
-export function verifyCode(payload) {
-  return request("/api/auth/verify-code", {
-    method: "POST",
-    body: JSON.stringify(payload),
-  });
-}
-
-export function resetPassword(payload) {
-  return request("/api/auth/reset-password", {
-    method: "POST",
-    body: JSON.stringify(payload),
-  });
-}
+export const forgotPassword = (payload) =>
+  post("/api/auth/forgot-password", payload);
+export const verifyCode = (payload) => post("/api/auth/verify-code", payload);
+export const resetPassword = (payload) =>
+  post("/api/auth/reset-password", payload);
