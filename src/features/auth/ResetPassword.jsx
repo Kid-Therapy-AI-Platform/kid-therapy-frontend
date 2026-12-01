@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Lock } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
 import Input from "@/components/Input";
@@ -8,8 +8,8 @@ import nightBackground from "@/assets/backgrounds/night.png";
 import { resetPassword } from "./authService";
 
 export default function ResetPassword() {
-  const [searchParams] = useSearchParams();
-  const token = searchParams.get("token");
+  const location = useLocation();
+  const { email, resetCode } = location.state ?? {};
   const navigate = useNavigate();
 
   const [form, setForm] = useState({ password: "", confirmPassword: "" });
@@ -38,7 +38,7 @@ export default function ResetPassword() {
 
     setLoading(true);
     try {
-      await resetPassword({ token, ...form });
+      await resetPassword({ email, resetCode, ...form });
       navigate("/login", { state: { passwordReset: true } });
     } catch (err) {
       setErrors((prev) => ({ ...prev, ...err.fieldErrors }));
@@ -48,7 +48,7 @@ export default function ResetPassword() {
     }
   };
 
-  if (!token) {
+  if (!email || !resetCode) {
     return (
       <AuthLayout background={nightBackground}>
         <h1 className="mb-3 text-center text-2xl font-extrabold text-brand-900">

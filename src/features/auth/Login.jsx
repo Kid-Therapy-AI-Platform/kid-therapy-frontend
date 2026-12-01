@@ -45,8 +45,11 @@ export default function Login() {
     setLoading(true);
     try {
       const login = role === "doctor" ? loginDoctor : loginParent;
-      const { token } = await login(form);
-      localStorage.setItem("token", token);
+      const data = await login(form);
+      // الدكتور بيرجع { token }، وولي الأمر بيرجع { accessToken, refreshToken }
+      localStorage.setItem("token", data.accessToken ?? data.token);
+      if (data.refreshToken)
+        localStorage.setItem("refreshToken", data.refreshToken);
       localStorage.setItem("role", role); // للواجهة فقط، الأمان في الباك
       navigate("/dashboard"); // لاحقًا: الدكتور له داشبورد مختلفة
     } catch (err) {

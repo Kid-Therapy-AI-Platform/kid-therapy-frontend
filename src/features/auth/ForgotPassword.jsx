@@ -27,7 +27,7 @@ export default function ForgotPassword() {
     setLoading(true);
     try {
       await forgotPassword({ email });
-      navigate("/verify-code", { state: { email } });
+      navigate("/verify-reset-code", { state: { email } });
     } catch (err) {
       setServerError(err.message);
     } finally {

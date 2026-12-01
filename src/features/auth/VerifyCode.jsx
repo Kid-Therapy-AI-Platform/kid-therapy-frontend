@@ -35,8 +35,12 @@ export default function VerifyCode() {
 
     setLoading(true);
     try {
-      const { resetToken } = await verifyCode({ email, code });
-      navigate(`/reset-password?token=${resetToken}`, { replace: true });
+      // الباك بيتحقق بس، ومش بيرجّع توكن. هنبعت الإيميل والكود لصفحة الريست.
+      await verifyCode({ email, resetCode: code });
+      navigate("/reset-password", {
+        state: { email, resetCode: code },
+        replace: true,
+      });
     } catch (err) {
       setError(err.message);
     } finally {
