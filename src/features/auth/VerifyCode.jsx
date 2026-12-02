@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import AuthLayout from "@/components/AuthLayout";
+import AuthLayout, { AuthCard } from "@/components/AuthLayout";
 import Button from "@/components/Button";
 import envelopeBackground from "@/assets/backgrounds/envelope.png";
 import { forgotPassword, verifyCode } from "./authService";
@@ -61,35 +61,37 @@ export default function VerifyCode() {
   };
 
   return (
-    <AuthLayout background={envelopeBackground}>
-      <h1 className="mb-2 text-center text-2xl font-extrabold text-brand-900">
-        اكتب الكود
-      </h1>
-      <p className="mb-6 text-center text-sm leading-7 text-slate-700">
-        لو البريد{" "}
-        <span dir="ltr" className="font-semibold">
-          {email}
-        </span>{" "}
-        مسجّل عندنا، هتوصلك رسالة فيها كود من 6 أرقام.
+    <AuthLayout
+      background={envelopeBackground}
+      title="اكتب الكود"
+      subtitle="لو البريد مسجّل عندنا، هتوصلك رسالة فيها كود من 6 أرقام."
+    >
+      <p
+        dir="ltr"
+        className="-mt-4 mb-6 text-center text-sm font-semibold text-slate-700"
+      >
+        {email}
       </p>
 
       <form onSubmit={handleSubmit} noValidate>
-        <label htmlFor="code" className="sr-only">
-          كود التحقق
-        </label>
-        <input
-          id="code"
-          type="text"
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          dir="ltr"
-          placeholder="______"
-          value={code}
-          onChange={handleChange}
-          className={`mb-2 w-full rounded-full border bg-brand-50/80 py-3 text-center text-2xl font-bold tracking-[0.5em] text-slate-800 outline-none transition placeholder:text-slate-300 focus:ring-2 focus:ring-brand-400 ${
-            error ? "border-red-400" : "border-brand-100"
-          }`}
-        />
+        <AuthCard>
+          <label htmlFor="code" className="sr-only">
+            كود التحقق
+          </label>
+          <input
+            id="code"
+            type="text"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            dir="ltr"
+            placeholder="______"
+            value={code}
+            onChange={handleChange}
+            className={`w-full rounded-2xl border bg-brand-50 py-3 text-center text-2xl font-bold tracking-[0.5em] text-slate-800 outline-none transition placeholder:text-slate-300 focus:ring-2 focus:ring-brand-400 ${
+              error ? "border-red-400" : "border-brand-100"
+            }`}
+          />
+        </AuthCard>
 
         {error && (
           <p className="mb-4 rounded-2xl bg-red-50 p-3 text-center text-sm text-red-700">
@@ -102,11 +104,9 @@ export default function VerifyCode() {
           </p>
         )}
 
-        <div className="mt-4">
-          <Button type="submit" disabled={loading}>
-            {loading ? "جارٍ التحقق..." : "تأكيد"}
-          </Button>
-        </div>
+        <Button type="submit" disabled={loading}>
+          {loading ? "جارٍ التحقق..." : "تأكيد"}
+        </Button>
       </form>
 
       <p className="mt-6 text-center text-sm text-slate-700">

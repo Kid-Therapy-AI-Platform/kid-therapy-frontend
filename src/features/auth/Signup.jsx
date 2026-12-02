@@ -1,13 +1,11 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { User, Mail, Lock } from "lucide-react";
-import AuthLayout from "@/components/AuthLayout";
+import AuthLayout, { AuthCard } from "@/components/AuthLayout";
 import Input from "@/components/Input";
 import Button from "@/components/Button";
 import dayBackground from "@/assets/backgrounds/day.png";
 import { signupDoctor } from "./authService";
-
-const APP_NAME = "Tiny Steps";
 
 export default function Signup() {
   const [form, setForm] = useState({
@@ -56,62 +54,57 @@ export default function Signup() {
   };
 
   return (
-    <AuthLayout background={dayBackground}>
-      <h1 className="mb-6 text-center text-4xl font-extrabold text-brand-900">
-        {APP_NAME}
-      </h1>
-
-      <h2 className="text-center text-2xl font-bold text-brand-900">
-        أنشئ حسابك
-      </h2>
-      <p className="mb-6 mt-1 text-center text-sm text-slate-700">
-        ابدأ رحلة الشجاعة مع طفلك
-      </p>
-
+    <AuthLayout
+      background={dayBackground}
+      title="أنشئ حسابك"
+      subtitle="ابدأ رحلة الشجاعة مع الأطفال"
+    >
       <form onSubmit={handleSubmit} noValidate>
-        <Input
-          id="fullName"
-          label="الاسم الكامل"
-          placeholder="الاسم الكامل"
-          icon={User}
-          value={form.fullName}
-          onChange={handleChange}
-          error={errors.fullName}
-          autoComplete="name"
-        />
-        <Input
-          id="email"
-          label="البريد الإلكتروني"
-          type="email"
-          placeholder="البريد الإلكتروني"
-          icon={Mail}
-          value={form.email}
-          onChange={handleChange}
-          error={errors.email}
-          autoComplete="email"
-        />
-        <Input
-          id="password"
-          label="كلمة المرور"
-          type="password"
-          placeholder="كلمة المرور"
-          icon={Lock}
-          value={form.password}
-          onChange={handleChange}
-          error={errors.password}
-          autoComplete="new-password"
-        />
-        <Input
-          id="confirmPassword"
-          label="تأكيد كلمة المرور"
-          type="password"
-          placeholder="تأكيد كلمة المرور"
-          icon={Lock}
-          value={form.confirmPassword}
-          onChange={handleChange}
-          error={errors.confirmPassword}
-          autoComplete="new-password"
-        />
+        <AuthCard>
+          <Input
+            id="fullName"
+            label="الاسم الكامل"
+            placeholder="الاسم الكامل"
+            icon={User}
+            value={form.fullName}
+            onChange={handleChange}
+            error={errors.fullName}
+            autoComplete="name"
+          />
+          <Input
+            id="email"
+            label="البريد الإلكتروني"
+            type="email"
+            placeholder="البريد الإلكتروني"
+            icon={Mail}
+            value={form.email}
+            onChange={handleChange}
+            error={errors.email}
+            autoComplete="email"
+          />
+          <Input
+            id="password"
+            label="كلمة المرور"
+            type="password"
+            placeholder="كلمة المرور"
+            icon={Lock}
+            value={form.password}
+            onChange={handleChange}
+            error={errors.password}
+            autoComplete="new-password"
+          />
+          <Input
+            id="confirmPassword"
+            label="تأكيد كلمة المرور"
+            type="password"
+            placeholder="تأكيد كلمة المرور"
+            icon={Lock}
+            value={form.confirmPassword}
+            onChange={handleChange}
+            error={errors.confirmPassword}
+            autoComplete="new-password"
+          />
+        </AuthCard>
 
         {serverError && (
           <p className="mb-4 rounded-2xl bg-red-50 p-3 text-center text-sm text-red-700">

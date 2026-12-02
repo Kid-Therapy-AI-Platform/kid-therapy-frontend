@@ -13,8 +13,11 @@ export default function Input({
   const isPassword = type === "password";
 
   return (
-    <div className="mb-4">
-      <label htmlFor={id} className="sr-only">
+    <div className="mb-4 last:mb-0">
+      <label
+        htmlFor={id}
+        className="mb-1.5 block text-sm font-semibold text-brand-900"
+      >
         {label}
       </label>
 
@@ -26,7 +29,7 @@ export default function Input({
         <input
           id={id}
           type={isPassword && show ? "text" : type}
-          className={`w-full rounded-full border bg-brand-50/80 py-3 text-slate-800 outline-none transition placeholder:text-slate-400 focus:ring-2 focus:ring-brand-400 ${
+          className={`w-full rounded-2xl border bg-brand-50 py-3 text-slate-800 outline-none transition placeholder:text-slate-400 focus:ring-2 focus:ring-brand-400 ${
             Icon ? "ps-12" : "ps-4"
           } ${isPassword ? "pe-12" : "pe-4"} ${
             error ? "border-red-400" : "border-brand-100"

@@ -1,13 +1,11 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Mail, Lock } from "lucide-react";
-import AuthLayout from "@/components/AuthLayout";
+import AuthLayout, { AuthCard } from "@/components/AuthLayout";
 import Input from "@/components/Input";
 import Button from "@/components/Button";
 import dayBackground from "@/assets/backgrounds/day.png";
 import { loginParent, loginDoctor } from "./authService";
-
-const APP_NAME = "اسم التطبيق"; // غيّره لاسم التطبيق النهائي
 
 const ROLES = [
   { value: "parent", label: "ولي أمر" },
@@ -61,22 +59,15 @@ export default function Login() {
   };
 
   return (
-    <AuthLayout background={dayBackground}>
-      <h1 className="mb-6 text-center text-4xl font-extrabold text-brand-900">
-        {APP_NAME}
-      </h1>
-
-      <h2 className="text-center text-2xl font-bold text-brand-900">
-        أهلاً بعودتك!
-      </h2>
-      <p className="mb-6 mt-1 text-center text-sm text-slate-700">
-        مستعدين نكمل رحلة الشجاعة؟
-      </p>
-
+    <AuthLayout
+      background={dayBackground}
+      title="أهلاً بعودتك!"
+      subtitle="هل أنت مستعد لمواصلة رحلة الشجاعة؟"
+    >
       <div
         role="group"
         aria-label="نوع الحساب"
-        className="mb-6 grid grid-cols-2 gap-1 rounded-full bg-brand-100/80 p-1"
+        className="mb-5 grid grid-cols-2 gap-1 rounded-full bg-white/70 p-1"
       >
         {ROLES.map((r) => (
           <button
@@ -86,7 +77,7 @@ export default function Login() {
             onClick={() => setRole(r.value)}
             className={`rounded-full py-2 text-sm font-bold transition ${
               role === r.value
-                ? "bg-white text-brand-900 shadow"
+                ? "bg-brand-500 text-white shadow"
                 : "text-slate-600 hover:text-brand-900"
             }`}
           >
@@ -102,28 +93,30 @@ export default function Login() {
       )}
 
       <form onSubmit={handleSubmit} noValidate>
-        <Input
-          id="email"
-          label="البريد الإلكتروني"
-          type="email"
-          placeholder="البريد الإلكتروني"
-          icon={Mail}
-          value={form.email}
-          onChange={handleChange}
-          error={errors.email}
-          autoComplete="email"
-        />
-        <Input
-          id="password"
-          label="كلمة المرور"
-          type="password"
-          placeholder="كلمة المرور"
-          icon={Lock}
-          value={form.password}
-          onChange={handleChange}
-          error={errors.password}
-          autoComplete="current-password"
-        />
+        <AuthCard>
+          <Input
+            id="email"
+            label="البريد الإلكتروني"
+            type="email"
+            placeholder="name@example.com"
+            icon={Mail}
+            value={form.email}
+            onChange={handleChange}
+            error={errors.email}
+            autoComplete="email"
+          />
+          <Input
+            id="password"
+            label="كلمة المرور"
+            type="password"
+            placeholder="كلمة المرور"
+            icon={Lock}
+            value={form.password}
+            onChange={handleChange}
+            error={errors.password}
+            autoComplete="current-password"
+          />
+        </AuthCard>
 
         {role === "parent" && (
           <p className="mb-4 text-sm">

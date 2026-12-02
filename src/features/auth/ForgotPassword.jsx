@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Mail, ArrowRight } from "lucide-react";
-import AuthLayout from "@/components/AuthLayout";
+import AuthLayout, { AuthCard } from "@/components/AuthLayout";
 import Input from "@/components/Input";
 import Button from "@/components/Button";
 import envelopeBackground from "@/assets/backgrounds/envelope.png";
@@ -36,26 +36,25 @@ export default function ForgotPassword() {
   };
 
   return (
-    <AuthLayout background={envelopeBackground}>
-      <h1 className="mb-2 text-center text-2xl font-extrabold text-brand-900">
-        نسيت كلمة المرور؟
-      </h1>
-      <p className="mb-6 text-center text-sm text-slate-700">
-        اكتب بريدك الإلكتروني وهنبعتلك كود لاسترجاع حسابك
-      </p>
-
+    <AuthLayout
+      background={envelopeBackground}
+      title="نسيت كلمة المرور؟"
+      subtitle="اكتب بريدك الإلكتروني وهنبعتلك كود لاسترجاع حسابك"
+    >
       <form onSubmit={handleSubmit} noValidate>
-        <Input
-          id="email"
-          label="البريد الإلكتروني"
-          type="email"
-          placeholder="البريد الإلكتروني"
-          icon={Mail}
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          error={error}
-          autoComplete="email"
-        />
+        <AuthCard>
+          <Input
+            id="email"
+            label="البريد الإلكتروني"
+            type="email"
+            placeholder="البريد الإلكتروني"
+            icon={Mail}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            error={error}
+            autoComplete="email"
+          />
+        </AuthCard>
 
         {serverError && (
           <p className="mb-4 rounded-2xl bg-red-50 p-3 text-center text-sm text-red-700">

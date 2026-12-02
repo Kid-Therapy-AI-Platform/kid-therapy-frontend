@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Lock } from "lucide-react";
-import AuthLayout from "@/components/AuthLayout";
+import AuthLayout, { AuthCard } from "@/components/AuthLayout";
 import Input from "@/components/Input";
 import Button from "@/components/Button";
 import nightBackground from "@/assets/backgrounds/night.png";
@@ -50,16 +50,14 @@ export default function ResetPassword() {
 
   if (!email || !resetCode) {
     return (
-      <AuthLayout background={nightBackground}>
-        <h1 className="mb-3 text-center text-2xl font-extrabold text-brand-900">
-          الرابط غير صالح
-        </h1>
-        <p className="mb-6 text-center text-sm leading-7 text-slate-700">
-          الصفحة دي بتفتح بعد تأكيد الكود. اطلب كودًا جديدًا لاسترجاع حسابك.
-        </p>
+      <AuthLayout
+        background={nightBackground}
+        title="الرابط غير صالح"
+        subtitle="الصفحة دي بتفتح بعد تأكيد الكود. اطلب كودًا جديدًا لاسترجاع حسابك."
+      >
         <Link
           to="/forgot-password"
-          className="block rounded-full bg-brand-500 py-3 text-center font-bold text-white hover:bg-brand-600"
+          className="block rounded-2xl bg-brand-500 py-3 text-center font-bold text-white hover:bg-brand-600"
         >
           طلب كود جديد
         </Link>
@@ -68,37 +66,36 @@ export default function ResetPassword() {
   }
 
   return (
-    <AuthLayout background={nightBackground}>
-      <h1 className="mb-2 text-center text-2xl font-extrabold text-brand-900">
-        كلمة مرور جديدة
-      </h1>
-      <p className="mb-6 text-center text-sm text-slate-700">
-        اختر كلمة مرور جديدة لحسابك
-      </p>
-
+    <AuthLayout
+      background={nightBackground}
+      title="كلمة مرور جديدة"
+      subtitle="اختر كلمة مرور جديدة لحسابك"
+    >
       <form onSubmit={handleSubmit} noValidate>
-        <Input
-          id="password"
-          label="كلمة المرور الجديدة"
-          type="password"
-          placeholder="كلمة المرور الجديدة"
-          icon={Lock}
-          value={form.password}
-          onChange={handleChange}
-          error={errors.password}
-          autoComplete="new-password"
-        />
-        <Input
-          id="confirmPassword"
-          label="تأكيد كلمة المرور"
-          type="password"
-          placeholder="تأكيد كلمة المرور"
-          icon={Lock}
-          value={form.confirmPassword}
-          onChange={handleChange}
-          error={errors.confirmPassword}
-          autoComplete="new-password"
-        />
+        <AuthCard>
+          <Input
+            id="password"
+            label="كلمة المرور الجديدة"
+            type="password"
+            placeholder="كلمة المرور الجديدة"
+            icon={Lock}
+            value={form.password}
+            onChange={handleChange}
+            error={errors.password}
+            autoComplete="new-password"
+          />
+          <Input
+            id="confirmPassword"
+            label="تأكيد كلمة المرور"
+            type="password"
+            placeholder="تأكيد كلمة المرور"
+            icon={Lock}
+            value={form.confirmPassword}
+            onChange={handleChange}
+            error={errors.confirmPassword}
+            autoComplete="new-password"
+          />
+        </AuthCard>
 
         {serverError && (
           <p className="mb-4 rounded-2xl bg-red-50 p-3 text-center text-sm text-red-700">
