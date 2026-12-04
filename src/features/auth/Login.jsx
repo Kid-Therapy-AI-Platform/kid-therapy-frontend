@@ -49,7 +49,7 @@ export default function Login() {
       if (data.refreshToken)
         localStorage.setItem("refreshToken", data.refreshToken);
       localStorage.setItem("role", role); // للواجهة فقط، الأمان في الباك
-      navigate("/dashboard"); // لاحقًا: الدكتور له داشبورد مختلفة
+      navigate(role === "doctor" ? "/dashboard-doctor" : "/dashboard-parent");
     } catch (err) {
       setErrors((prev) => ({ ...prev, ...err.fieldErrors }));
       setServerError(err.message);

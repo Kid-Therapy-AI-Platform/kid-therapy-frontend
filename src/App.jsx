@@ -4,7 +4,9 @@ import Login from "./features/auth/Login";
 import ForgotPassword from "./features/auth/ForgotPassword";
 import ResetPassword from "@/features/auth/ResetPassword";
 import VerifyCode from "@/features/auth/VerifyCode";
-import Dashboard from "@/features/dashboard/Dashboard";
+import DashboardParent from "@/features/dashboard/DashboardParent";
+import DashboardDoctor from "@/features/dashboard/DashbordDoctor";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 export default function App() {
   return (
@@ -15,7 +17,22 @@ export default function App() {
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/verify-reset-code" element={<VerifyCode />} />
       <Route path="/reset-password" element={<ResetPassword />} />
-      <Route path="/dashboard" element={<Dashboard />} />
+      <Route
+        path="/dashboard-parent"
+        element={
+          <ProtectedRoute allowedRoles={"parent"}>
+            <DashboardParent />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/dashboard-doctor"
+        element={
+          <ProtectedRoute allowedRoles={"doctor"}>
+            <DashboardDoctor />
+          </ProtectedRoute>
+        }
+      />
       <Route path="*" element={<div>404 Not Found</div>} />
     </Routes>
   );
