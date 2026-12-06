@@ -3,12 +3,12 @@
 @theme {
   --font-sans: "Cairo Variable", system-ui, sans-serif;
 
-  --color-brand-50: #f4f3fd;
-  --color-brand-100: #e8e6fa;
-  --color-brand-400: #8a8de6;
-  --color-brand-500: #7b7fe0;
-  --color-brand-600: #6a6ed0;
-  --color-brand-900: #3f3a9e;
+  --color-brand-50: #f2fbfa;
+  --color-brand-100: #cdeee9;
+  --color-brand-400: #22d3c5;
+  --color-brand-500: #0e7c86;
+  --color-brand-600: #0a6670;
+  --color-brand-900: #042a4a;
 
   --radius-card: 1.5rem;
 }

@@ -118,7 +118,7 @@ export default function Signup() {
       </form>
 
       <p className="mt-6 text-center text-sm text-slate-700">
-        عندك حساب بالفعل؟{" "}
+        لديك حساب بالفعل؟{" "}
         <Link to="/login" className="font-bold text-brand-900 hover:underline">
           تسجيل الدخول
         </Link>
