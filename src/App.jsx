@@ -5,7 +5,7 @@ import ForgotPassword from "./features/auth/ForgotPassword";
 import ResetPassword from "@/features/auth/ResetPassword";
 import VerifyCode from "@/features/auth/VerifyCode";
 import DashboardParent from "@/features/dashboard/DashboardParent";
-import DashboardDoctor from "@/features/dashboard/DashbordDoctor";
+import DoctorDashboard from "@/features/dashboard/DoctorDashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 export default function App() {
@@ -29,7 +29,7 @@ export default function App() {
         path="/dashboard-doctor"
         element={
           <ProtectedRoute allowedRoles={"doctor"}>
-            <DashboardDoctor />
+            <DoctorDashboard />
           </ProtectedRoute>
         }
       />
