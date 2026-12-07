@@ -10,5 +10,56 @@
   --color-brand-600: #0a6670;
   --color-brand-900: #042a4a;
 
+  --color-page: #e6f4f3;
+  --color-wash: #f4fbfa;
+  --color-tint: #d3eeea;
+  --color-mist: #9bfce0;
+  --color-mint: #9bfce0;
+  --color-line: #cfe3e1;
+  --color-primary: #0e7c86;
+  --color-ink: #042a4a;
+  --color-muted: #4b6a72;
+
   --radius-card: 1.5rem;
+  --radius-panel: 1.625rem;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ring-fill {
+  from {
+    stroke-dashoffset: var(--len);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.chart-line {
+  stroke-dasharray: 1;
+  animation: draw 1.2s cubic-bezier(0.4, 0.1, 0.2, 1) both;
+}
+.ring-fill {
+  animation: ring-fill 1.1s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.rise {
+  animation: rise 0.5s 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chart-line,
+  .ring-fill,
+  .rise {
+    animation: none;
+  }
 }
