@@ -1,4 +1,20 @@
 @import "tailwindcss";
+@theme {
+  --color-bg-top: #cff3ec;
+  --color-bg-mid: #f2fcfa;
+  --color-bg-bottom: #cdebf0;
+}
+
+@layer utilities {
+  .bg-main-gradient {
+    background: linear-gradient(
+      to bottom,
+      var(--color-bg-top),
+      var(--color-bg-mid),
+      var(--color-bg-bottom)
+    );
+  }
+}
 
 @theme {
   --font-sans: "Cairo Variable", system-ui, sans-serif;
