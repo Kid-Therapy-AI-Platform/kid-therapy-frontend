@@ -4,7 +4,6 @@ import { Lock } from "lucide-react";
 import AuthLayout, { AuthCard } from "@/components/AuthLayout";
 import Input from "@/components/Input";
 import Button from "@/components/Button";
-import nightBackground from "@/assets/backgrounds/night.png";
 import { resetPassword } from "./authService";
 
 export default function ResetPassword() {
@@ -51,7 +50,6 @@ export default function ResetPassword() {
   if (!email || !resetCode) {
     return (
       <AuthLayout
-        background={nightBackground}
         title="الرابط غير صالح"
         subtitle="الصفحة دي بتفتح بعد تأكيد الكود. اطلب كودًا جديدًا لاسترجاع حسابك."
       >

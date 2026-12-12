@@ -3,7 +3,6 @@ import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import AuthLayout, { AuthCard } from "@/components/AuthLayout";
 import Button from "@/components/Button";
-import envelopeBackground from "@/assets/backgrounds/envelope.png";
 import { forgotPassword, verifyCode } from "./authService";
 export default function VerifyCode() {
   const location = useLocation();
@@ -62,7 +61,6 @@ export default function VerifyCode() {
 
   return (
     <AuthLayout
-      background={envelopeBackground}
       title="اكتب الكود"
       subtitle="لو البريد مسجّل عندنا، هتوصلك رسالة فيها كود من 6 أرقام."
     >

@@ -4,7 +4,6 @@ import { User, Mail, Lock } from "lucide-react";
 import AuthLayout, { AuthCard } from "@/components/AuthLayout";
 import Input from "@/components/Input";
 import Button from "@/components/Button";
-import dayBackground from "@/assets/backgrounds/day.png";
 import { signupDoctor } from "./authService";
 
 export default function Signup() {
@@ -54,11 +53,7 @@ export default function Signup() {
   };
 
   return (
-    <AuthLayout
-      background={dayBackground}
-      title="أنشئ حسابك"
-      subtitle="ابدأ رحلة الشجاعة مع الأطفال"
-    >
+    <AuthLayout title="أنشئ حسابك" subtitle="ابدأ رحلة الشجاعة مع الأطفال">
       <form onSubmit={handleSubmit} noValidate>
         <AuthCard>
           <Input

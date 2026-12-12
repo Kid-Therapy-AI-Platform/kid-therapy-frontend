@@ -4,7 +4,6 @@ import { Mail, ArrowRight } from "lucide-react";
 import AuthLayout, { AuthCard } from "@/components/AuthLayout";
 import Input from "@/components/Input";
 import Button from "@/components/Button";
-import envelopeBackground from "@/assets/backgrounds/envelope.png";
 import { forgotPassword } from "./authService";
 
 export default function ForgotPassword() {
@@ -37,7 +36,6 @@ export default function ForgotPassword() {
 
   return (
     <AuthLayout
-      background={envelopeBackground}
       title="نسيت كلمة المرور؟"
       subtitle="اكتب بريدك الإلكتروني وهنبعتلك كود لاسترجاع حسابك"
     >
